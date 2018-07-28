@@ -13,12 +13,8 @@ Dynamodb is used for datastore for this sample. It has the following schema.
 * Firstname - type=string
 * Lastname - type=string
 * Active - type=boolean
-* Tokens - type=list, contain list of 
+* Tokens - type=list, contain list of objects with following keys:
+  * tokenValue - type=string, jwt issued token
+  * created - type=string, create date in ISO format
+  * expire - type=string, expiration date of the token in ISO format
 * CreateDt - type=string, create date in ISO format
-
-### Secondary Local Index
-
-### CsrfTokens
-
-* authToken - type=string, jwt issue token
-* csrfToken - type=string, short-lived csrf tokens (?? see how we can apply ttl for auto-renewal: [AWS DynamoDb TTL](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html))
